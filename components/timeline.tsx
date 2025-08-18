@@ -1,8 +1,64 @@
 import Image from "next/image";
 import list from "@/public/assets/images/list_image.jpeg";
+import loria from "@/public/assets/images/loria.png";
 export default function Timeline() {
   return (
     <ul className="timeline timeline-snap-icon max-md:timeline-compact mt-3 timeline-vertical">
+      <li>
+        <hr />
+        <div className="timeline-middle">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            className="h-5 w-5"
+          >
+            <path
+              fillRule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
+              clipRule="evenodd"
+            />
+          </svg>
+        </div>
+        <div className="timeline-start mb-10 md:text-end ">
+          <div className="flex-col flex md:items-end items-start">
+            <time className="font-mono italic">Summer 2025</time>
+            <Image
+              alt="loria"
+              src={loria}
+              className="h-10 w-10 rounded-full"
+              priority
+            />
+          </div>
+          <div className="text-lg font-black">
+            Summer Research Internship — Multimodal Medical AI
+          </div>
+          <div className="text-sm text-start">
+            <ul className="list-disc ml-5">
+              <li>
+                Contributed to research on building a{" "}
+                <strong>multimodal model</strong> to assess
+                <strong> Crohn’s disease</strong> severity.
+              </li>
+              <li>
+                Explored and compared <strong>fusion strategies</strong>,
+                including <strong>early</strong>,<strong> late</strong>, and{" "}
+                <strong>attention-based</strong> fusion.
+              </li>
+              <li>
+                Preprocessed heterogeneous data (e.g., imaging, clinical, and
+                lab features) and ensured consistent{" "}
+                <strong>data harmonization</strong>.
+              </li>
+              <li>
+                Designed experiments and evaluated model performance and
+                calibration using clinically-relevant metrics.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr />
+      </li>
       <li>
         <hr />
         <div className="timeline-middle">

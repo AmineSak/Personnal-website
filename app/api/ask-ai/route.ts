@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "meta-llama/llama-3.2-3b-instruct:free",
+        model: "openai/gpt-oss-20b:free",
         messages: [
           {
             role: "user",
