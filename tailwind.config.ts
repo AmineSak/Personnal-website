@@ -1,67 +1,48 @@
-import { base } from "framer-motion/client";
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class"],
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  // theme: {
-  //   extend: {
-  //     colors: {
-  //       background: "hsl(var(--background))",
-  //       foreground: "hsl(var(--foreground))",
-  //       card: {
-  //         DEFAULT: "hsl(var(--card))",
-  //         foreground: "hsl(var(--card-foreground))",
-  //       },
-  //       popover: {
-  //         DEFAULT: "hsl(var(--popover))",
-  //         foreground: "hsl(var(--popover-foreground))",
-  //       },
-  //       primary: {
-  //         DEFAULT: "hsl(var(--primary))",
-  //         foreground: "hsl(var(--primary-foreground))",
-  //       },
-  //       secondary: {
-  //         DEFAULT: "hsl(var(--secondary))",
-  //         foreground: "hsl(var(--secondary-foreground))",
-  //       },
-  //       muted: {
-  //         DEFAULT: "hsl(var(--muted))",
-  //         foreground: "hsl(var(--muted-foreground))",
-  //       },
-  //       accent: {
-  //         DEFAULT: "hsl(var(--accent))",
-  //         foreground: "hsl(var(--accent-foreground))",
-  //       },
-  //       destructive: {
-  //         DEFAULT: "hsl(var(--destructive))",
-  //         foreground: "hsl(var(--destructive-foreground))",
-  //       },
-  //       border: "hsl(var(--border))",
-  //       input: "hsl(var(--input))",
-  //       ring: "hsl(var(--ring))",
-  //       chart: {
-  //         "1": "hsl(var(--chart-1))",
-  //         "2": "hsl(var(--chart-2))",
-  //         "3": "hsl(var(--chart-3))",
-  //         "4": "hsl(var(--chart-4))",
-  //         "5": "hsl(var(--chart-5))",
-  //       },
-  //     },
-  //     borderRadius: {
-  //       lg: "var(--radius)",
-  //       md: "calc(var(--radius) - 2px)",
-  //       sm: "calc(var(--radius) - 4px)",
-  //     },
-  //   },
-  // },
-  plugins: [require("daisyui"), require("tailwindcss-animate")],
-  daisyui: {
-    themes: ["light", "dark"],
-    base: true,
+  theme: {
+    extend: {
+      colors: {
+        accent: "#5eead4",
+        dark: "#0a0a0a",
+      },
+      fontFamily: {
+        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
+        mono: ["var(--font-mono)", "Menlo", "monospace"],
+      },
+      animation: {
+        "mesh-1": "mesh-float-1 25s ease-in-out infinite",
+        "mesh-2": "mesh-float-2 20s ease-in-out infinite",
+        "mesh-3": "mesh-float-3 22s ease-in-out infinite",
+        grain: "grain-breathe 8s ease-in-out infinite",
+      },
+      keyframes: {
+        "mesh-float-1": {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "33%": { transform: "translate(30px, -30px)" },
+          "66%": { transform: "translate(-20px, 20px)" },
+        },
+        "mesh-float-2": {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "33%": { transform: "translate(-30px, 20px)" },
+          "66%": { transform: "translate(25px, -15px)" },
+        },
+        "mesh-float-3": {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "33%": { transform: "translate(20px, 25px)" },
+          "66%": { transform: "translate(-15px, -20px)" },
+        },
+        "grain-breathe": {
+          "0%, 100%": { opacity: "0.03" },
+          "50%": { opacity: "0.06" },
+        },
+      },
+    },
   },
+  plugins: [],
 } satisfies Config;
